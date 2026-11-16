@@ -319,8 +319,8 @@ curl http://127.0.0.1:8080/health
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `image.repository` | Wallabag image repository | `ghcr.io/ggml-org/llama.cpp` |
-| `image.tag` | Wallabag image tag | Image tag; defaults to chart `appVersion` when empty |
+| `image.repository` | llama.cpp image repository | `ghcr.io/ggml-org/llama.cpp` |
+| `image.tag` | llama.cpp image tag | Image tag; defaults to chart `appVersion` when empty |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 
 ### Ingress Configuration
@@ -376,7 +376,7 @@ curl http://127.0.0.1:8080/health
 livenessProbe:
   enabled: true
   httpGet:
-    path: "/api/healthz"
+    path: "/health"
     port: "http"
     scheme: "HTTPS"
   initialDelaySeconds: 30
@@ -404,7 +404,7 @@ livenessProbe:
 readinessProbe:
   enabled: true
   httpGet:
-    path: "/api/healthz"
+    path: "/health"
     port: "http"
     scheme: "HTTPS"
   initialDelaySeconds: 30
