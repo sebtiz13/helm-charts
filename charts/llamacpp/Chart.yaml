@@ -2,7 +2,7 @@ apiVersion: v2
 name: llamacpp
 description: A Helm chart for llama.cpp server (llama-server) deployment
 type: application
-version: 1.0.0
+version: 1.0.1
 appVersion: "v1.0.0-b12359-b1b770d"
 
 annotations:

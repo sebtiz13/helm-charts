@@ -67,9 +67,9 @@ llamacpp:
   # If specified, the default ConfigMap will not be created.
   existingConfigMap: ""
   # Number of GPU layers to offload (0 = CPU only)
-  nGpuLayers: "0"
+  # nGpuLayers: "0"
   # Number of parallel request slots
-  parallelSlots: "1"
+  # parallelSlots: "1"
   # Model name alias exposed in the API (comma-separated)
   # alias: "gpt-4,my-model"
   # Server read/write timeout in seconds (default: 600)
@@ -141,9 +141,9 @@ llamacpp:
   #   # mtmdBatchMaxTokens: "0"
 
   # -- Context & memory --
-  context:
+  # context:
     # Context window size
-    size: "4096"
+    # size: "4096"
     # Enable context-shift when context is full (1 = enable / 0 = disabled, default: 1)
     # shift: "1"
     # Enable KV cache reuse for identical prompt prefixes (1 = enable / 0 = disabled, default: 1)

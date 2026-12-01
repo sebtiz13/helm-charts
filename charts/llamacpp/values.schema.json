@@ -147,10 +147,6 @@
     },
     "llamacpp": {
       "type": "object",
-      "required": [
-        "context",
-        "parallelSlots"
-      ],
       "properties": {
         "existingConfigMap": {
           "type": "string",

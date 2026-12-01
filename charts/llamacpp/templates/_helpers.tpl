@@ -65,7 +65,7 @@ Defaults to server-<AppVersion>, or server-cuda-<AppVersion> if runtimeClassName
 {{- define "llamacpp.imageTag" -}}
 {{- if .Values.image.tag -}}
   {{- .Values.image.tag -}}
-{{- else -}}
+{{- else if .Values.gpu -}}
   {{- $vendor := .Values.gpu.vendor | required "gpu.vendor is required when gpu is set (nvidia or amd)" -}}
   {{- if eq $vendor "nvidia" -}}
     {{- printf "server-cuda-%s" .Chart.AppVersion -}}
@@ -74,6 +74,8 @@ Defaults to server-<AppVersion>, or server-cuda-<AppVersion> if runtimeClassName
   {{- else -}}
     {{- printf "server-%s" .Chart.AppVersion -}}
   {{- end -}}
+{{- else -}}
+  {{- printf "server-%s" .Chart.AppVersion -}}
 {{- end -}}
 {{- end }}
 

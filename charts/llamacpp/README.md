@@ -61,9 +61,9 @@ curl http://127.0.0.1:8080/health
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `llamacpp.existingConfigMap` | Name of an existing ConfigMap containing llama-server environment variables | `""` |
-| `llamacpp.nGpuLayers` | Number of GPU layers to offload (`0` = CPU only) | `0` |
+| `llamacpp.nGpuLayers` | Number of GPU layers to offload (`0` = CPU only) | `nil` |
 | `llamacpp.nCpuFfn` | Keep dense FFN weights of the first N layers in the CPU (non-MoE counterpart of `nCpuLayers`) | `nil` |
-| `llamacpp.parallelSlots` | Number of parallel request slots | `1` |
+| `llamacpp.parallelSlots` | Number of parallel request slots | `nil` |
 | `llamacpp.alias` | Model name alias exposed in the API (comma-separated) | `nil` |
 | `llamacpp.timeout` | Server read/write timeout in seconds | `nil` |
 | `llamacpp.threadsHttp` | Number of threads used to process HTTP requests | `nil` |
@@ -109,7 +109,7 @@ curl http://127.0.0.1:8080/health
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `llamacpp.context.size` | Context window size | `4096` |
+| `llamacpp.context.size` | Context window size | `nil` |
 | `llamacpp.context.shift` | Enable context-shift when context is full (`1` = enable / `0` = disabled) | `nil` |
 | `llamacpp.context.cachePrompt` | Enable KV cache reuse for identical prompt prefixes (`1` = enable / `0` = disabled) | `nil` |
 | `llamacpp.context.cacheReuse` | Minimum number of prefix tokens to reuse from the KV cache | `nil` |
