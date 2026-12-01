@@ -6,11 +6,15 @@ metadata:
   labels:
     {{- include "llamacpp.labels" . | nindent 4 }}
 data:
+  {{- if .Values.llamacpp.nGpuLayers }}
   LLAMA_ARG_N_GPU_LAYERS: {{ .Values.llamacpp.nGpuLayers | quote }}
+  {{- end }}
   {{- if .Values.llamacpp.nCpuFfn }}
   LLAMA_ARG_N_CPU_FFN: {{ .Values.llamacpp.nCpuFfn | quote }}
   {{- end }}
+  {{- if .Values.llamacpp.parallelSlots }}
   LLAMA_ARG_N_PARALLEL: {{ .Values.llamacpp.parallelSlots | quote }}
+  {{- end }}
   {{- if .Values.llamacpp.alias }}
   LLAMA_ARG_ALIAS: {{ .Values.llamacpp.alias | quote }}
   {{- end }}
