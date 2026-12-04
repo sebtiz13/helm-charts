@@ -918,6 +918,20 @@
               ],
               "description": "Expose an MCP proxy endpoint in the Web UI (maps to LLAMA_ARG_UI_MCP_PROXY, 1 to enable, 0 = disabled)"
             },
+            "uiAgent": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "description": "Enable agent mode in the Web UI without server tools or the MCP proxy (maps to LLAMA_ARG_UI_AGENT, 1 to enable, 0 = disabled)"
+            },
+            "uiMcpProxyAllowPrivateUrls": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "description": "Allow the MCP proxy to reach private (non-public) URLs (maps to LLAMA_ARG_UI_MCP_PROXY_ALLOW_PRIVATE_URLS, 1 to enable, 0 = disabled)"
+            },
             "staticPath": {
               "type": "string",
               "description": "Path to serve static files from (Web UI assets, maps to LLAMA_ARG_STATIC_PATH)"

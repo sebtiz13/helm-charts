@@ -199,6 +199,7 @@ llamacpp:
   #   # - layer (default): split layers and KV across GPUs (pipelined)
   #   # - row: split weight across GPUs by rows (parallelized)
   #   # - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL)
+  #   #   Note: rejected by llama-server >= v1.1.1 for Hadamard-folded models
   #   mode: layer
   #   # Fraction of the model to offload to each GPU (comma-separated, optional)
   #   tensor: "2.1,1"
@@ -327,6 +328,10 @@ llamacpp:
     # uiConfigFile: ""
     # Expose an MCP proxy endpoint in the Web UI (1 = enable / 0 = disabled, default: 0)
     # mcpProxy: "0"
+    # Enable agent mode in the Web UI without server tools or the MCP proxy (1 = enable / 0 = disabled, default: 0)
+    # uiAgent: "0"
+    # Allow the MCP proxy to reach private (non-public) URLs (1 = enable / 0 = disabled, default: 0)
+    # uiMcpProxyAllowPrivateUrls: "0"
     # Path to serve static files from (Web UI assets)
     # staticPath: ""
 

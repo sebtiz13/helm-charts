@@ -379,7 +379,13 @@ data:
   {{- if hasKey .Values.llamacpp.webui "mcpProxy" }}
   LLAMA_ARG_UI_MCP_PROXY: {{ .Values.llamacpp.webui.mcpProxy | quote }}
   {{- end }}
-  {{- if .Values.llamacpp.webui.staticPath }}
+  {{- if hasKey .Values.llamacpp.webui "uiAgent" }}
+  LLAMA_ARG_UI_AGENT: {{ .Values.llamacpp.webui.uiAgent | quote }}
+  {{- end }}
+  {{- if hasKey .Values.llamacpp.webui "uiMcpProxyAllowPrivateUrls" }}
+  LLAMA_ARG_UI_MCP_PROXY_ALLOW_PRIVATE_URLS: {{ .Values.llamacpp.webui.uiMcpProxyAllowPrivateUrls | quote }}
+  {{- end }}
+  {{- if hasKey .Values.llamacpp.webui "staticPath" }}
   LLAMA_ARG_STATIC_PATH: {{ .Values.llamacpp.webui.staticPath | quote }}
   {{- end }}
   {{- end }}

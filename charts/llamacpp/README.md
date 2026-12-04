@@ -142,7 +142,7 @@ curl http://127.0.0.1:8080/health
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `llamacpp.split.mode` | How to split the model across GPUs (`none`, `layer`, `row`, `tensor`) | `nil` |
+| `llamacpp.split.mode` | How to split the model across GPUs (`none`, `layer`, `row`, `tensor`; `tensor` is rejected by llama.cpp ≥ v1.1.1 for Hadamard-folded models) | `nil` |
 | `llamacpp.split.tensor` | Fraction of the model to offload to each GPU (comma-separated) | `nil` |
 | `llamacpp.split.device` | Comma-separated list of GPU devices to use for offloading | `nil` |
 
@@ -231,6 +231,8 @@ curl http://127.0.0.1:8080/health
 | `llamacpp.webui.uiConfig` | Inline JSON string of default Web UI preferences | `nil` |
 | `llamacpp.webui.uiConfigFile` | Path to a JSON file of default Web UI preferences | `nil` |
 | `llamacpp.webui.mcpProxy` | Expose an MCP proxy endpoint in the Web UI (`1` = enable, `0` = disabled) | `nil` |
+| `llamacpp.webui.uiAgent` | Enable agent mode in the Web UI without server tools or the MCP proxy (`1` = enable, `0` = disabled) | `nil` |
+| `llamacpp.webui.uiMcpProxyAllowPrivateUrls` | Allow the MCP proxy to reach private (non-public) URLs (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.webui.staticPath` | Path to serve static files from (Web UI assets) | `nil` |
 
 #### MCP (Model Context Protocol)
