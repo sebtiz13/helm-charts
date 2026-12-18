@@ -379,9 +379,6 @@ data:
   {{- if hasKey .Values.llamacpp.webui "mcpProxy" }}
   LLAMA_ARG_UI_MCP_PROXY: {{ .Values.llamacpp.webui.mcpProxy | quote }}
   {{- end }}
-  {{- if hasKey .Values.llamacpp.webui "uiAgent" }}
-  LLAMA_ARG_UI_AGENT: {{ .Values.llamacpp.webui.uiAgent | quote }}
-  {{- end }}
   {{- if hasKey .Values.llamacpp.webui "uiMcpProxyAllowPrivateUrls" }}
   LLAMA_ARG_UI_MCP_PROXY_ALLOW_PRIVATE_URLS: {{ .Values.llamacpp.webui.uiMcpProxyAllowPrivateUrls | quote }}
   {{- end }}
@@ -503,6 +500,9 @@ data:
   {{- end }}
   {{- if hasKey .Values.llamacpp.tools "prefillAssistant" }}
   LLAMA_ARG_PREFILL_ASSISTANT: {{ .Values.llamacpp.tools.prefillAssistant | quote }}
+  {{- end }}
+  {{- if hasKey .Values.llamacpp.tools "chatInputSpecial" }}
+  LLAMA_ARG_CHAT_INPUT_SPECIAL: {{ .Values.llamacpp.tools.chatInputSpecial | quote }}
   {{- end }}
   {{- if .Values.llamacpp.tools.tools }}
   LLAMA_ARG_TOOLS: {{ .Values.llamacpp.tools.tools | quote }}

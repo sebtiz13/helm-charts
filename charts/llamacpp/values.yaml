@@ -311,7 +311,8 @@ llamacpp:
   # embedding:
   #   # Restrict to only support embedding use case; use only with dedicated embedding models (1 = enable / 0 = disabled)
   #   enabled: "0"
-  #   # Pooling type for embeddings, use model default if unspecified (e.g. "none", "mean", "cls", "last", "rank")
+  #   # Pooling type for embeddings, use model default if unspecified (e.g. "none", "mean", "cls", "last")
+  #   # Note: "rank" is rejected by llama-server >= v1.2.0 on the /embeddings endpoints
   #   pooling: "mean"
 
   # -- Inference options --
@@ -323,19 +324,19 @@ llamacpp:
     # Whether to enable the Web UI (1 = enable / 0 = disabled)
     enabled: "0"
     # Inline JSON string of default Web UI preferences
+    # (llama-server >= v1.2.0: '{"enableMcp": true}' enables MCP/browser tools by default in the Web UI)
     # uiConfig: ""
     # Path to a JSON file of default Web UI preferences
     # uiConfigFile: ""
     # Expose an MCP proxy endpoint in the Web UI (1 = enable / 0 = disabled, default: 0)
     # mcpProxy: "0"
-    # Enable agent mode in the Web UI without server tools or the MCP proxy (1 = enable / 0 = disabled, default: 0)
-    # uiAgent: "0"
     # Allow the MCP proxy to reach private (non-public) URLs (1 = enable / 0 = disabled, default: 0)
     # uiMcpProxyAllowPrivateUrls: "0"
     # Path to serve static files from (Web UI assets)
     # staticPath: ""
 
   # -- MCP (Model Context Protocol) --
+  # MCP servers are stdio child processes spawned by llama-server (Cursor-compatible JSON format).
   # mcp:
   #   # Path to MCP servers JSON config file
   #   serversConfigFile: ""
@@ -413,11 +414,13 @@ llamacpp:
   #   skipChatParsing: "0"
   #   # Whether to prefill assistant response from last assistant message (1 = enable / 0 = disabled, default: 1)
   #   prefillAssistant: "1"
+  #   # Whether to parse special tokens from user input messages in chat completions (1 = enable / 0 = disabled, default: 1)
+  #   chatInputSpecial: "1"
   #   # Comma-separated list of tool names or JSON tool definitions to expose
   #   tools: ""
   #   # Tool calling runtime (e.g. native, python; default: native)
   #   toolsRuntime: ""
-  #   # Agentic loop configuration (tool use automation)
+  #   # Enable the CORS proxy and all built-in server tools (1 = enable / 0 = disabled)
   #   agent: ""
 
   # -- Video --

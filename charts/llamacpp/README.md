@@ -221,17 +221,16 @@ curl http://127.0.0.1:8080/health
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `llamacpp.embedding.enabled` | Restrict to only support embedding use case; use only with dedicated embedding models | `nil` |
-| `llamacpp.embedding.pooling` | Pooling type for embeddings, use model default if unspecified | `nil` |
+| `llamacpp.embedding.pooling` | Pooling type for embeddings (`none`, `mean`, `cls`, `last`; `rank` is rejected by llama.cpp ≥ v1.2.0) | `nil` |
 
 #### Web UI
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `llamacpp.webui.enabled` | Whether to enable the Web UI (`1` = enable, `0` = disabled) | `"0"` |
-| `llamacpp.webui.uiConfig` | Inline JSON string of default Web UI preferences | `nil` |
+| `llamacpp.webui.uiConfig` | Inline JSON string of default Web UI preferences (llama.cpp ≥ v1.2.0: `'{"enableMcp": true}'` enables MCP/browser tools by default) | `nil` |
 | `llamacpp.webui.uiConfigFile` | Path to a JSON file of default Web UI preferences | `nil` |
 | `llamacpp.webui.mcpProxy` | Expose an MCP proxy endpoint in the Web UI (`1` = enable, `0` = disabled) | `nil` |
-| `llamacpp.webui.uiAgent` | Enable agent mode in the Web UI without server tools or the MCP proxy (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.webui.uiMcpProxyAllowPrivateUrls` | Allow the MCP proxy to reach private (non-public) URLs (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.webui.staticPath` | Path to serve static files from (Web UI assets) | `nil` |
 
@@ -241,6 +240,8 @@ curl http://127.0.0.1:8080/health
 |-----------|-------------|---------|
 | `llamacpp.mcp.serversConfigFile` | Path to MCP servers JSON config file | `nil` |
 | `llamacpp.mcp.serversJson` | Inline JSON string describing MCP servers to connect to | `nil` |
+
+MCP servers are stdio child processes spawned by `llama-server` (Cursor-compatible JSON format). Since llama.cpp v1.2.0, MCP and browser tools are off by default in the Web UI: set `llamacpp.webui.uiConfig` to `'{"enableMcp": true}'` to enable them for new users.
 
 #### Networking
 
@@ -291,9 +292,10 @@ curl http://127.0.0.1:8080/health
 | `llamacpp.tools.jinja` | Whether to use the Jinja2 template engine for chat (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.tools.skipChatParsing` | Force pure content parser, disables reasoning/tool extraction (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.tools.prefillAssistant` | Whether to prefill assistant response from last assistant message (`1` = enable, `0` = disabled) | `nil` |
+| `llamacpp.tools.chatInputSpecial` | Whether to parse special tokens from user input messages in chat completions (`1` = enable, `0` = disabled) | `nil` |
 | `llamacpp.tools.tools` | Comma-separated list of tool names or JSON tool definitions to expose | `nil` |
 | `llamacpp.tools.toolsRuntime` | Tool calling runtime (e.g. `native`, `python`) | `nil` |
-| `llamacpp.tools.agent` | Agentic loop configuration (tool use automation) | `nil` |
+| `llamacpp.tools.agent` | Enable the CORS proxy and all built-in server tools (`1` = enable, `0` = disabled) | `nil` |
 
 #### Video
 

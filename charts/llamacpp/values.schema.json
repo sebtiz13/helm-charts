@@ -878,10 +878,9 @@
                 "none",
                 "mean",
                 "cls",
-                "last",
-                "rank"
+                "last"
               ],
-              "description": "Pooling type for embeddings (maps to LLAMA_ARG_POOLING, e.g. none, mean, cls, last, rank)"
+              "description": "Pooling type for embeddings (maps to LLAMA_ARG_POOLING, e.g. none, mean, cls, last; rank is rejected by llama-server >= v1.2.0)"
             }
           }
         },
@@ -917,13 +916,6 @@
                 "integer"
               ],
               "description": "Expose an MCP proxy endpoint in the Web UI (maps to LLAMA_ARG_UI_MCP_PROXY, 1 to enable, 0 = disabled)"
-            },
-            "uiAgent": {
-              "type": [
-                "string",
-                "integer"
-              ],
-              "description": "Enable agent mode in the Web UI without server tools or the MCP proxy (maps to LLAMA_ARG_UI_AGENT, 1 to enable, 0 = disabled)"
             },
             "uiMcpProxyAllowPrivateUrls": {
               "type": [
@@ -1145,6 +1137,13 @@
               ],
               "description": "Whether to prefill assistant response from last assistant message (maps to LLAMA_ARG_PREFILL_ASSISTANT, 1 to enable, 0 = disabled)"
             },
+            "chatInputSpecial": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "description": "Whether to parse special tokens from user input messages in chat completions (maps to LLAMA_ARG_CHAT_INPUT_SPECIAL, 1 to enable, 0 = disabled)"
+            },
             "tools": {
               "type": "string",
               "description": "Comma-separated list of tool names or JSON tool definitions to expose (maps to LLAMA_ARG_TOOLS)"
@@ -1155,7 +1154,7 @@
             },
             "agent": {
               "type": "string",
-              "description": "Agentic loop configuration (tool use automation; maps to LLAMA_ARG_AGENT)"
+              "description": "Enable the CORS proxy and all built-in server tools (maps to LLAMA_ARG_AGENT)"
             }
           }
         },
