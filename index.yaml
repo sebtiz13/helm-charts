@@ -4,6 +4,32 @@ entries:
   - annotations:
       artifacthub.io/category: ai-machine-learning
     apiVersion: v2
+    appVersion: v1.2.0
+    created: "2026-12-18T11:51:09.525038218Z"
+    description: A Helm chart for llama.cpp server (llama-server) deployment
+    digest: 065ff56398a97c4edf9079eace178b366d0e612e9d7b0f067f464c6ff84c25e6
+    home: https://github.com/ggml-org/llama.cpp
+    icon: https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/png/icon/icon-dark-bg.png
+    keywords:
+    - llamacpp
+    - llama
+    - llm
+    - ai
+    - inference
+    maintainers:
+    - name: sebtiz13
+      url: https://github.com/sebtiz13
+    name: llamacpp
+    sources:
+    - https://github.com/sebtiz13/helm-charts/tree/main/charts/llamacpp
+    - https://github.com/ggml-org/llama.cpp
+    type: application
+    urls:
+    - https://sebtiz13.github.io/helm-charts/charts/llamacpp-1.2.0.tgz
+    version: 1.2.0
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+    apiVersion: v2
     appVersion: v1.1.1
     created: "2026-12-04T22:37:03.023147084Z"
     description: A Helm chart for llama.cpp server (llama-server) deployment
@@ -788,4 +814,4 @@ entries:
     urls:
     - https://sebtiz13.github.io/helm-charts/charts/wallabag-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-04T22:37:03.022034236Z"
+generated: "2026-12-18T11:51:09.523113719Z"
